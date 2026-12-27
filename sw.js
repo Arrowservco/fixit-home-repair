@@ -1,5 +1,5 @@
 // FixIt offline shell. Caches the app's own files only; AI calls and other hosts always go to the network.
-const CACHE = "fixit-v3";
+const CACHE = "fixit-v4";
 const ASSETS = [
   "./",
   "index.html",

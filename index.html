@@ -2169,14 +2169,14 @@
           keysUrl: "console.anthropic.com",
         },
         openai: {
-          label: "OpenAI (GPT-4o)",
-          model: "gpt-4o-mini",
+          label: "OpenAI (GPT-6 Luna)",
+          model: "gpt-6-luna",
           placeholder: "sk-...",
           keysUrl: "platform.openai.com/api-keys",
         },
         gemini: {
           label: "Google Gemini",
-          model: "gemini-1.5-flash",
+          model: "gemini-3.8-flash",
           placeholder: "AIza...",
           keysUrl: "aistudio.google.com/apikey",
         },
@@ -2228,7 +2228,8 @@
               headers: { "content-type": "application/json", authorization: "Bearer " + i },
               body: JSON.stringify({
                 model: s,
-                max_tokens: n,
+                max_completion_tokens: n,
+                reasoning_effort: "none",
                 messages: [
                   { role: "system", content: e || "" },
                   { role: "user", content: a },
@@ -2253,7 +2254,8 @@
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: e || "" }] },
                 contents: [{ role: "user", parts: a }],
-                generationConfig: { maxOutputTokens: n },
+                // Thinking tokens count toward this limit, so leave room for them.
+                generationConfig: { maxOutputTokens: Math.max(n, 4096) },
               }),
             }),
             c = await r.json().catch(() => ({}));
